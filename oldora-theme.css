@@ -1,0 +1,55 @@
+/* OLDORA unified theme. Loaded last in <head> so it overrides the older page styles. */
+@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap');
+html{background:#100f0d!important}
+body{background:#100f0d!important;background-image:none!important;color:#f5f0e6;font-family:Tajawal,Tahoma,Arial,sans-serif!important;padding:0 0 calc(96px + env(safe-area-inset-bottom))!important;text-align:start}
+body::before{display:none!important}
+button,input,select,textarea,.button,.action{font-family:Tajawal,Tahoma,Arial,sans-serif!important}
+h1,h2,h3{font-family:'El Messiri',Tahoma,sans-serif!important;color:#e6c98a}
+body>header:not(.od-header),body>.logo,body>h1{display:none!important}
+
+header.od-header{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap;justify-content:flex-start!important;align-items:center!important;gap:10px!important;max-width:1040px!important;min-height:0!important;margin:0 auto!important;padding:14px 16px!important;background:none!important;border:0!important;text-align:start}
+.od-brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none}
+.od-brand img{width:46px;height:46px;border-radius:50%}
+.od-brand strong{display:block;font:700 22px/1.3 'El Messiri',Tahoma,sans-serif;color:#d9b978}
+.od-brand small{display:block;font-size:12px;color:#b9ad98}
+.od-header>button,header.od-header #oldoraLanguageSwitch,.od-round{position:static!important;flex:none;display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:44px;height:44px;margin:0!important;padding:0 12px!important;border:1px solid #4a3d29!important;border-radius:22px!important;background:#1c1a16!important;color:#d9b978!important;font-size:14px!important;text-decoration:none;cursor:pointer}
+.od-bell:empty{display:none}
+.od-bell #oldoraNotify{position:relative;top:auto;right:auto}
+.od-bell #oldoraNotifyButton{height:44px;padding:0 11px;box-shadow:none;white-space:nowrap}
+.od-bell #oldoraNotifyPanel{position:absolute;inset-inline-end:0;width:240px;z-index:40}
+
+.od-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;border-top:1px solid #4a3d29;background:#171511;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+.od-nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:0 auto}
+.od-nav a{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#b9ad98;text-decoration:none}
+.od-nav a[aria-current],.od-nav a.od-add{color:#e6c98a;font-weight:700}
+.od-nav i{width:36px;height:36px;border-radius:50%;background:#c4a46a;color:#15120d;display:grid;place-items:center}
+
+main{padding-top:8px!important}
+.card,.panel,section.panel,#addListingSection,#myListingsSection{background:#1a1814!important;border:1px solid #3d3324!important;border-radius:16px!important;box-shadow:none!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{min-height:46px;border-radius:12px!important;border:1px solid #4a3d29!important;background:#22201b!important;color:#f5f0e6!important;font-size:16px!important}
+input[type=file]{padding:10px!important}
+.button,.action,button.primary,#submitBtn,#oldoraSoundTest{min-height:44px;border-radius:10px!important;font-weight:700}
+.od-hide{display:none!important}
+
+/* Seller dashboard */
+.od-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:688px;margin:12px auto 0;padding:0 16px}
+.od-tabs button{min-height:46px;border-radius:12px;border:1px solid #3d3324;background:#1a1814;color:#e6d3ac;font-size:14px;padding:0 4px;cursor:pointer}
+.od-tabs button[aria-selected=true]{background:#c4a46a;border-color:#c4a46a;color:#15120d;font-weight:700}
+.oldora-profile-bar{margin-top:0!important;background:#1a1814!important;border-color:#3d3324!important;border-radius:16px!important}
+main>h2,main>a.button[href="index.html"]{display:none!important}
+.seller-listing{background:#211e18!important;border-color:#3d3324!important}
+
+/* Sign in */
+body.od-auth .panel{margin-left:auto!important;margin-right:auto!important;max-width:430px}
+body.od-auth>section.panel{width:calc(100% - 32px)}
+body.od-auth>p{text-align:center}
+
+/* Messages */
+#chat{min-height:calc(100dvh - 300px)!important}
+.thread{text-align:start!important}
+
+footer{border-top:0!important;text-align:center}
+/* Narrow phones: keep the header on one line without overlap. */
+@media(max-width:420px){header.od-header a.od-round{width:44px!important;padding:0!important;font-size:0!important}header.od-header a.od-round::before{content:'\2699';font-size:20px}}
+@media(max-width:360px){header.od-header{gap:7px!important;padding:12px!important}.od-brand{gap:7px;overflow:hidden}.od-brand img{width:36px;height:36px}.od-brand strong{font-size:18px;white-space:nowrap}.od-brand small{display:none}}
+@media(min-width:900px){body.od-dashboard main{max-width:760px!important}}

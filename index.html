@@ -1,150 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>OLDORA</title>
-<script>try{const lang=localStorage.getItem('oldora_language') === 'en' ? 'en' : 'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr"}catch(e){}</script>
-<style>html:not(.oldora-lang-ready) body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100f0d">
+<title>OLDORA | أولدورا</title>
+<script>try{const l=localStorage.getItem('oldora_language')==='en'?'en':'ar';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
 <style>
-:root{--gold:#c4a46a;--bg:#101010;--panel:#1b1916;--line:#5c4b32;--cream:#f5f0e6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,serif}a{color:inherit}
-header{border-bottom:1px solid var(--line);padding:18px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{color:var(--gold);letter-spacing:4px;font-size:clamp(22px,4vw,32px);font-weight:bold;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:16px;align-items:center;font:14px Arial,sans-serif}nav a{text-decoration:none}nav a:hover,.category:hover{color:var(--gold)}
-.lang-toggle{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:8px 10px;cursor:pointer;font:14px Arial,sans-serif}
-html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}html[dir="rtl"] .logo{letter-spacing:2px}
-main{max-width:1120px;margin:auto;padding:0 18px 60px}
-.hero{text-align:center;padding:70px 12px 55px;background:radial-gradient(ellipse at center,#30291c 0%,#101010 65%)}
-.eyebrow{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
-html[lang="ar"] .eyebrow{font-family:Tahoma,Arial,sans-serif;font-size:clamp(18px,4.5vw,23px);font-weight:700;letter-spacing:0!important;word-spacing:0!important;font-kerning:normal;font-variant-ligatures:normal;text-transform:none;line-height:1.7;direction:rtl;unicode-bidi:plaintext}
-h1{font-size:clamp(34px,7vw,64px);color:var(--gold);margin:12px 0 18px;line-height:1.15}
-.hero p{max-width:580px;margin:0 auto;color:#d6c5a6;line-height:1.8}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{border:1px solid var(--gold);color:var(--gold);padding:13px 20px;border-radius:7px;text-decoration:none;font:15px Arial,sans-serif;display:inline-block}
-.btn.primary{background:var(--gold);color:var(--bg)}
-h2{color:var(--gold);font-size:27px;margin:30px 0 16px}
-.search-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr);gap:10px}
-input,select{width:100%;padding:14px;border:1px solid #756143;background:#22201d;color:var(--cream);border-radius:8px;font:16px Arial,sans-serif}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 24px}
-.category{border:1px solid var(--line);background:var(--panel);border-radius:100px;padding:9px 13px;color:#d9c7a5;font:13px Arial,sans-serif;cursor:pointer}
-.category[aria-pressed="true"]{background:var(--gold);color:#101010;border-color:var(--gold)}
+:root{--gold:#c4a46a;--gold2:#e6c98a;--bg:#100f0d;--panel:#1a1814;--line:#3d3324;--line2:#5c4b32;--cream:#f5f0e6;--muted:#b9ad98}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Tajawal,Tahoma,Arial,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.wrap{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand strong{display:block;font:700 22px/1.3 'El Messiri',Tahoma,sans-serif;color:#d9b978}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+.round{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #4a3d29;background:#1c1a16;color:#d9b978;font-weight:700;font-size:14px;padding:0}
+#notifySlot:empty{display:none}
+#notifySlot #oldoraNotify{position:relative;top:auto;right:auto}
+#notifySlot #oldoraNotifyPanel{position:absolute;inset-inline-end:0;width:240px;z-index:20}
+#notifySlot #oldoraNotifyButton{height:44px;padding:0 11px;box-shadow:none;white-space:nowrap}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid #4a3d29;background:#1c1a16;color:var(--cream);padding:0 14px;font-size:16px}
+.filterbtn{width:48px;height:48px;flex:none;border:0;border-radius:12px;background:var(--gold);color:#15120d;display:grid;place-items:center;padding:0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.filters label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.filters select{height:46px;border-radius:10px;border:1px solid #4a3d29;background:#22201b;color:var(--cream);padding:0 10px;font-size:16px;width:100%}
+.hero{margin-top:16px;padding:18px;border-radius:16px;border:1px solid var(--line2);background:#221d15;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hero h1{margin:0;font:700 24px/1.4 'El Messiri',Tahoma,sans-serif;color:var(--gold2)}
+.hero p{margin:0;font-size:14px;line-height:1.7;color:#d6c5a6}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--gold);color:#15120d;font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cat{min-height:78px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#e6d3ac;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;padding:6px 2px}
+.cat svg{color:var(--gold)}
+.cat[aria-pressed=true]{border-color:var(--gold);background:#2c2518}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
+.head h2{margin:0;font:700 20px 'El Messiri',Tahoma,sans-serif;color:var(--gold2)}
+.head span{font-size:12px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.product{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0;display:flex;flex-direction:column;gap:6px}
-.product img,.photo-placeholder{width:100%;aspect-ratio:4/3;object-fit:contain;background:#27231e;border-radius:6px}
-.photo-placeholder{display:grid;place-items:center;color:#ab9b7f;font:14px Arial,sans-serif}
-.product h3{font-size:clamp(13px,2.8vw,16px);line-height:1.3;overflow-wrap:anywhere;margin:3px 0}
-.price{font:bold clamp(13px,3vw,17px) Arial,sans-serif;color:var(--gold);margin:0}
-.product .btn{padding:8px 6px;text-align:center;font-size:12px;margin-top:auto}.product .verification{margin:0;padding:5px 6px;font-size:11px}.meta{font:12px Arial,sans-serif;color:#c9baa1;margin:0}.verification{display:inline-block;margin:9px 0 2px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;color:#e8d3a5;font:12px/1.5 Arial,sans-serif}.verification.verified{border-color:#769c83;color:#b9e0c5}
-.message{padding:35px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:center;color:#d9c7a5;line-height:1.7}
-.message a{color:var(--gold)}
-footer{border-top:1px solid var(--line);padding:26px;text-align:center;color:#b6a68b;font:13px Arial,sans-serif}
-@media(max-width:480px){header{padding:16px}nav{gap:10px;font-size:12px}.search-row{grid-template-columns:1fr}.hero{padding:48px 8px 40px}}
-
-/* OLDORA approved full-page black backdrop; visual asset activates when uploaded. */
-body{background-color:#080808;background-image:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.78) 60%,#080808),url('assets/oldora-vintage-background.webp');background-position:center top;background-repeat:no-repeat;background-size:100% auto;background-attachment:scroll}
-.hero{background:transparent!important}
-main{position:relative}
-@media(max-width:650px){body{background-size:auto,auto 580px;background-position:center top,center 110px}.hero{padding-top:55px}}
-
-/* OLDORA full-viewport artwork: stays visible while every page scrolls. */
-html{background:#080808!important}
-body{position:relative;isolation:isolate;min-height:100vh;background:#080808!important;background-image:none!important}
-body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.64)),url("assets/oldora-vintage-background.webp");background-position:center center;background-repeat:no-repeat;background-size:cover}
-@media(max-width:650px){body::before{background-position:44% center;background-size:cover}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{border-radius:14px;border:1px solid var(--line);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:#29241b}
+.ph{display:grid;place-items:center;color:#a8946c;font-size:13px}
+.info{padding:10px;display:flex;flex-direction:column;gap:4px}
+.info h3{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.price{font-size:17px;font-weight:700;color:#d9b978}
+.meta{font-size:12px;color:var(--muted)}
+.badge{font-size:11px;color:#d6c5a6}.badge.ok{color:#b9e0c5}
+.empty{padding:34px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:center;color:#d9c7a5;line-height:1.8}
+footer.wrap{padding-top:28px;padding-bottom:10px;text-align:center;font-size:12px;color:var(--muted)}
+.tabs{position:fixed;z-index:30;left:0;right:0;bottom:0;border-top:1px solid #4a3d29;background:#171511;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:0 auto}
+.tabs a,.tabs button{min-height:54px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;padding:0}
+.tabs [aria-current],.tabs .add{color:var(--gold2);font-weight:700}
+.tabs .add i{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#15120d;display:grid;place-items:center}
 </style>
 </head>
 <body>
-<header><a class="logo" href="./">⌛ OLDORA</a><nav><a href="#collection" data-i18n="explore">Explore</a><a id="accountLink" href="auth.html" data-i18n="signin">Sign in</a><a href="dashboard.html" data-i18n="sell">Sell</a><button type="button" id="languageToggle" class="lang-toggle" aria-label="Switch language">العربية</button></nav></header>
-<main>
-<section class="hero">
-<div class="eyebrow" data-i18n="eyebrow">A curated vintage marketplace</div>
-<p data-i18n="hero">Discover timeless treasures, extraordinary finds, and objects with a past. OLDORA celebrates authentic vintage pieces aged 20 years or more.</p>
-<div class="actions"><a class="btn primary" href="#collection" data-i18n="exploreCollection">Explore Collection</a><a class="btn" href="auth.html" data-i18n="startSelling">Start Selling</a></div>
-</section>
-<section id="collection">
-<h2 data-i18n="discover">Discover Vintage Treasures</h2>
-<div class="search-row"><input id="search" type="search" aria-label="Search listings" placeholder="Search vintage treasures..." autocomplete="off"><select id="category" aria-label="Filter by category"><option value="">All categories</option></select></div>
-<div style="margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><label for="cityFilter" id="cityFilterLabel" style="color:#e1c18a;font:14px Arial,sans-serif">📍 Item city</label><select id="cityFilter" aria-label="Filter by item city" style="max-width:290px"><option value="">All cities</option></select></div><div id="categories" class="categories" aria-label="Popular categories"></div>
-<p id="count" class="meta" role="status">Loading published treasures...</p>
-<div id="products" class="grid"></div>
-<div id="empty" class="message" hidden></div>
-</section>
+<header class="wrap">
+  <a class="brand" href="./"><img id="logo" alt="OLDORA" src="data:image/webp;base64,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"><span><strong data-t="name"></strong><small data-t="tagline"></small></span></a>
+  <div id="notifySlot"></div>
+  <button type="button" id="languageToggle" class="round"></button>
+</header>
+<main class="wrap">
+  <div class="search">
+    <input id="search" type="search" autocomplete="off">
+    <button type="button" id="filterButton" class="filterbtn" aria-expanded="false" aria-controls="filters"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+  </div>
+  <div id="filters" class="filters" hidden>
+    <label><span data-t="category"></span><select id="category"></select></label>
+    <label><span data-t="city"></span><select id="cityFilter"></select></label>
+    <label><span data-t="sort"></span><select id="sort"><option value="new"></option><option value="low"></option><option value="high"></option></select></label>
+  </div>
+  <section class="hero">
+    <h1 data-t="heroTitle"></h1>
+    <p data-t="heroText"></p>
+    <a class="cta" href="dashboard.html#addListingSection" data-t="sellCta"></a>
+  </section>
+  <nav class="cats" id="cats">
+    <button type="button" class="cat" data-group="watches"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/></svg><span data-t="watches"></span></button>
+    <button type="button" class="cat" data-group="cars"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4l2-5h14l2 5v4H3zM5 16v3M19 16v3M3 12h18"/></svg><span data-t="cars"></span></button>
+    <button type="button" class="cat" data-group="coins"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><path d="M13 6.800a6 6 0 1 1 0 10.400M9 9v6"/></svg><span data-t="coins"></span></button>
+    <button type="button" class="cat" data-group="all"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span data-t="allCats"></span></button>
+  </nav>
+  <section id="collection">
+    <div class="head"><h2 data-t="latest"></h2><span id="count" role="status"></span></div>
+    <div id="products" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </section>
 </main>
-<footer data-i18n="footer">OLDORA © 2026 · Free listings · 1% commission on completed sales</footer>
+<footer class="wrap" data-t="footer"></footer>
+<nav class="tabs" id="tabs"><div>
+  <a href="./" aria-current="page"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-t="home"></span></a>
+  <button type="button" id="tabCategories"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span data-t="categories"></span></button>
+  <a class="add" href="dashboard.html#addListingSection"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span data-t="add"></span></a>
+  <a href="messages.html?inbox=1"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="messages"></span></a>
+  <a id="accountLink" href="auth.html"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span id="accountText"></span></a>
+</div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
+const LOGOS={ar:document.getElementById('logo').src,en:'data:image/webp;base64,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'};
 const categories=['Classic Cars','Classic Motorcycles','Antiques & Collectibles','Vintage Watches & Clocks','Vintage Clocks','Vintage Electronics','Cameras & Photography','Furniture & Home Décor','Coins & Banknotes','Stamps & Postcards','Books & Magazines','Art & Paintings','Jewelry & Accessories','Fashion & Clothing','Toys & Games','Automotive Parts','Historical Memorabilia','Traditional & Heritage Items','Other Vintage Items'];
-const categoryArabic={
-'Classic Cars':'السيارات الكلاسيكية','Classic Motorcycles':'الدراجات النارية الكلاسيكية','Antiques & Collectibles':'التحف والمقتنيات','Vintage Watches & Clocks':'الساعات القديمة','Vintage Clocks':'الساعات الكلاسيكية','Vintage Electronics':'الإلكترونيات القديمة','Cameras & Photography':'الكاميرات والتصوير','Furniture & Home Décor':'الأثاث والديكور المنزلي','Coins & Banknotes':'العملات المعدنية والورقية','Stamps & Postcards':'الطوابع والبطاقات البريدية','Books & Magazines':'الكتب والمجلات','Art & Paintings':'الفنون واللوحات','Jewelry & Accessories':'المجوهرات والإكسسوارات','Fashion & Clothing':'الأزياء والملابس','Toys & Games':'الألعاب','Automotive Parts':'قطع غيار السيارات القديمة','Historical Memorabilia':'التذكارات التاريخية','Traditional & Heritage Items':'المقتنيات التراثية والتقليدية','Other Vintage Items':'مقتنيات قديمة أخرى'};
-function categoryLabel(value){return currentLang==='ar'?(categoryArabic[value]||value):value;}
-const translations={
-en:{explore:'Explore',signin:'Sign in',account:'My Account',sell:'Sell',eyebrow:'A curated vintage marketplace',hero:'Discover timeless treasures, extraordinary finds, and objects with a past. OLDORA celebrates authentic vintage pieces aged 20 years or more.',exploreCollection:'Explore Collection',startSelling:'Start Selling',discover:'Discover Vintage Treasures',footer:'OLDORA © 2026 · Free listings · 1% commission on completed sales',search:'Search vintage treasures...',all:'All categories',allChip:'All',showing:'Showing',published:'published',item:'item',items:'items',noMatch:'No items match your search. Try another category or keyword.',noItems:'Our collection is being curated. Check back soon for published vintage treasures.',failed:'Published listings could not be loaded right now. Please try again later.',photo:'Photo coming soon',view:'View Details',verifiedAge:'Verified Age',notFullyVerified:'Age Not Fully Verified'},
-ar:{explore:'تصفح',signin:'تسجيل الدخول',account:'حسابي',sell:'البيع',eyebrow:'سوق مختار للمقتنيات القديمة',hero:'اكتشف مقتنيات فريدة تحمل عبق الماضي. OLDORA سوق للقطع القديمة الأصيلة التي يبلغ عمرها ٢٠ عامًا فأكثر.',exploreCollection:'استكشف المقتنيات',startSelling:'ابدأ البيع',discover:'اكتشف المقتنيات القديمة',footer:'OLDORA © ٢٠٢٦ · الإدراج مجاني · عمولة ١٪ بعد إتمام البيع',search:'ابحث عن مقتنيات قديمة...',all:'جميع الفئات',allChip:'الكل',showing:'عرض',published:'منشور',item:'منتج',items:'منتجات',noMatch:'لا توجد منتجات مطابقة. جرّب فئة أو كلمة أخرى.',noItems:'نعمل على تجهيز مجموعتنا. عد قريبًا لاكتشاف المقتنيات.',failed:'تعذر تحميل الإعلانات المنشورة. حاول لاحقًا.',photo:'الصورة قريبًا',view:'عرض التفاصيل',verifiedAge:'العمر موثّق',notFullyVerified:'العمر غير موثّق بالكامل'}};
-let currentLang='en';
-function applyLanguage(lang){
- currentLang=lang==='ar'?'ar':'en';
- localStorage.setItem('oldora_language',currentLang);
- document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(translations[currentLang][key])el.textContent=translations[currentLang][key]});
- document.getElementById('languageToggle').textContent=currentLang==='ar'?'English':'العربية';
- updateAccountLink();
- document.getElementById('search').placeholder=translations[currentLang].search;
- document.getElementById('category').options[0].textContent=translations[currentLang].all;
- Array.from(document.getElementById('category').options).forEach(option=>{
-   option.textContent=option.value?categoryLabel(option.value):translations[currentLang].all;
- });
- document.querySelectorAll('#categories button[data-value]').forEach(button=>{
-   button.textContent=button.dataset.value?categoryLabel(button.dataset.value):translations[currentLang].allChip;
- });
- document.getElementById('cityFilterLabel').textContent=currentLang==='ar'?'📍 مدينة السلعة':'📍 Item city';cityFilter.options[0].textContent=currentLang==='ar'?'جميع المدن':'All cities';
- render();
- document.documentElement.classList.add('oldora-lang-ready');
+const categoryArabic={'Classic Cars':'السيارات الكلاسيكية','Classic Motorcycles':'الدراجات النارية الكلاسيكية','Antiques & Collectibles':'التحف والمقتنيات','Vintage Watches & Clocks':'الساعات القديمة','Vintage Clocks':'الساعات الكلاسيكية','Vintage Electronics':'الإلكترونيات القديمة','Cameras & Photography':'الكاميرات والتصوير','Furniture & Home Décor':'الأثاث والديكور المنزلي','Coins & Banknotes':'العملات المعدنية والورقية','Stamps & Postcards':'الطوابع والبطاقات البريدية','Books & Magazines':'الكتب والمجلات','Art & Paintings':'الفنون واللوحات','Jewelry & Accessories':'المجوهرات والإكسسوارات','Fashion & Clothing':'الأزياء والملابس','Toys & Games':'الألعاب','Automotive Parts':'قطع غيار السيارات القديمة','Historical Memorabilia':'التذكارات التاريخية','Traditional & Heritage Items':'المقتنيات التراثية والتقليدية','Other Vintage Items':'مقتنيات قديمة أخرى'};
+const groups={watches:['Vintage Watches & Clocks','Vintage Clocks'],cars:['Classic Cars'],coins:['Coins & Banknotes']};
+const T={
+ar:{name:'أولدورا',tagline:'سوق المقتنيات القديمة',search:'ابحث: راديو، ساعة، عملة...',filter:'تصفية وترتيب',category:'الفئة',city:'مدينة السلعة',sort:'الترتيب',newest:'الأحدث',low:'السعر: من الأقل',high:'السعر: من الأعلى',allCategories:'جميع الفئات',allCities:'جميع المدن',heroTitle:'قطع لها تاريخ، عمرها ٢٠ سنة وأكثر',heroText:'الإدراج مجاني، وعمولة ١٪ فقط بعد إتمام البيع.',sellCta:'اعرض قطعتك للبيع',watches:'الساعات',cars:'السيارات',coins:'العملات',allCats:'كل الفئات',latest:'وصل حديثاً',loading:'جارٍ التحميل...',count:'عدد القطع: ',noMatch:'لا توجد قطع مطابقة. جرّب فئة أو كلمة أخرى.',noItems:'نعمل على تجهيز مجموعتنا. عد قريباً لاكتشاف المقتنيات.',failed:'تعذر تحميل الإعلانات الآن. حاول لاحقاً.',noPhoto:'الصورة قريباً',fallback:'قطعة قديمة',noCity:'المدينة غير محددة',verified:'العمر موثّق',unverified:'العمر غير موثّق',sar:' ريال',footer:'أولدورا © ٢٠٢٦ · الإدراج مجاني · عمولة ١٪ بعد إتمام البيع',home:'الرئيسية',categories:'التصنيفات',add:'أضف',messages:'الرسائل',account:'حسابي',signin:'دخول',toggle:'EN',toggleLabel:'Switch to English'},
+en:{name:'OLDORA',tagline:'Vintage marketplace',search:'Search: radio, watch, coin...',filter:'Filter and sort',category:'Category',city:'Item city',sort:'Sort',newest:'Newest',low:'Price: low to high',high:'Price: high to low',allCategories:'All categories',allCities:'All cities',heroTitle:'Pieces with a past, 20 years and older',heroText:'Free listings, and only 1% commission after a completed sale.',sellCta:'Sell your item',watches:'Watches',cars:'Cars',coins:'Coins',allCats:'All',latest:'New arrivals',loading:'Loading...',count:'Items: ',noMatch:'No items match your search. Try another category or keyword.',noItems:'Our collection is being curated. Check back soon.',failed:'Listings could not be loaded right now. Please try again later.',noPhoto:'Photo coming soon',fallback:'Vintage item',noCity:'City not specified',verified:'Verified age',unverified:'Age not verified',sar:' SAR',footer:'OLDORA © 2026 · Free listings · 1% commission on completed sales',home:'Home',categories:'Categories',add:'Sell',messages:'Messages',account:'Account',signin:'Sign in',toggle:'ع',toggleLabel:'التبديل إلى العربية'}};
+const $=id=>document.getElementById(id);
+const search=$('search'),select=$('category'),cityFilter=$('cityFilter'),sort=$('sort'),grid=$('products'),empty=$('empty'),count=$('count'),filters=$('filters'),filterButton=$('filterButton');
+let lang='ar',listings=[],loading=true,loadFailed=false,hasSession=false,group='',client=null;
+categories.forEach(c=>select.add(new Option(c,c)));select.add(new Option('',''),0);select.value='';cityFilter.add(new Option('',''));
+const label=c=>lang==='ar'?(categoryArabic[c]||c):c;
+function updateAccount(){$('accountText').textContent=T[lang][hasSession?'account':'signin'];$('accountLink').href=hasSession?'dashboard.html':'auth.html'}
+function card(item){
+  const t=T[lang],title=item.title||t.fallback,a=document.createElement('a');
+  a.className='card';a.href='product.html?id='+encodeURIComponent(String(item.id));
+  const ph=document.createElement('div');ph.className='ph';ph.textContent=t.noPhoto;
+  const path=item.image_path;
+  if(client&&typeof path==='string'&&path&&!path.includes('..')){
+    // Only the public bucket of approved photos; never the private pending bucket.
+    const img=document.createElement('img');img.alt=title;img.loading='lazy';img.onerror=()=>img.replaceWith(ph);
+    img.src=client.storage.from('approved-product-media').getPublicUrl(path).data.publicUrl;a.append(img);
+  }else a.append(ph);
+  const info=document.createElement('div');info.className='info';
+  const add=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;info.append(el)};
+  add('h3','',title);
+  add('span','price',Number(item.price||0).toLocaleString(lang==='ar'?'ar-SA':'en-US',{maximumFractionDigits:2})+t.sar);
+  const year=item.manufacture_year?' · '+Number(item.manufacture_year).toLocaleString(lang==='ar'?'ar-SA':'en-US',{useGrouping:false}):'';
+  add('span','meta',(item.city||t.noCity)+year);
+  add('span','badge'+(item.age_verified===true?' ok':''),item.age_verified===true?t.verified:t.unverified);
+  a.append(info);return a;
 }
-document.getElementById('languageToggle').addEventListener('click',()=>applyLanguage(currentLang==='en'?'ar':'en'));
-const cityFilter=document.getElementById('cityFilter');
-const select=document.getElementById('category'),chips=document.getElementById('categories'),grid=document.getElementById('products'),empty=document.getElementById('empty'),count=document.getElementById('count'),search=document.getElementById('search');
-categories.forEach(c=>select.add(new Option(c,c)));
-['All',...categories.slice(0,7)].forEach(c=>{const b=document.createElement('button');b.type='button';b.className='category';b.textContent=c;b.dataset.value=c==='All'?'':c;b.addEventListener('click',()=>{select.value=b.dataset.value;render()});chips.append(b)});
-let listings=[],loadFailed=false;
 function render(){
-const q=search.value.trim().toLocaleLowerCase(),cat=select.value;
-chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===cat)));
-const shown=listings.filter(x=>(!cat||x.category===cat)&&(!cityFilter.value||x.city===cityFilter.value)&&(!q||(x.title||'').toLocaleLowerCase().includes(q)||(x.description||'').toLocaleLowerCase().includes(q)));
-grid.replaceChildren();empty.hidden=true;
-count.textContent=translations[currentLang].showing+' '+shown.length+' '+translations[currentLang].published+' '+(shown.length===1?translations[currentLang].item:translations[currentLang].items);
-if(!shown.length){empty.hidden=false;empty.textContent=loadFailed?translations[currentLang].failed:listings.length?translations[currentLang].noMatch:translations[currentLang].noItems;return}
-shown.forEach(item=>{
-const card=document.createElement('article');card.className='product';
-const photo=document.createElement('div');photo.className='photo-placeholder';photo.textContent=translations[currentLang].photo;
-if(item.image_path&&typeof item.image_path==='string'&&!item.image_path.includes('..')){
- // Publicly approved images must come from the separate public bucket, never the private pending bucket.
- const url=client.storage.from('approved-product-media').getPublicUrl(item.image_path).data.publicUrl;
- const img=document.createElement('img');img.src=url;img.alt=(currentLang==='ar'?'صورة المنتج: ':'Photo of ')+(item.title||'vintage item');img.loading='lazy';img.onerror=()=>img.replaceWith(photo);card.append(img);
-}else card.append(photo);
-const h=document.createElement('h3');h.textContent=item.title||'Vintage item';
-const p=document.createElement('p');p.className='price';p.textContent='SAR '+Number(item.price||0).toFixed(2);
-const meta=document.createElement('p');meta.className='meta';meta.textContent=item.category?categoryLabel(item.category):(currentLang==='ar'?'مقتنيات قديمة':'Vintage collectible');
-const cityMeta=document.createElement('p');cityMeta.className='meta';cityMeta.textContent='📍 '+(item.city||(currentLang==='ar'?'المدينة غير محددة':'City not specified'));
-const badge=document.createElement('p');badge.className='verification'+(item.age_verified===true?' verified':'');badge.textContent=translations[currentLang][item.age_verified===true?'verifiedAge':'notFullyVerified'];badge.title=item.age_verified===true?'Age verification recorded by OLDORA.':'The reported age has not been independently confirmed.';card.append(h,p,meta,cityMeta,badge);const link=document.createElement('a');link.className='btn';link.href='product.html?id='+encodeURIComponent(String(item.id));link.textContent=translations[currentLang].view;link.setAttribute('aria-label',(currentLang==='ar'?'عرض تفاصيل ':'View details for ')+(item.title||'vintage item'));card.append(link);grid.append(card)
-});
+  const t=T[lang],q=search.value.trim().toLocaleLowerCase(),cat=select.value;
+  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
+  const shown=listings.filter(x=>(!cat||x.category===cat)&&(!group||groups[group].includes(x.category))&&(!cityFilter.value||x.city===cityFilter.value)&&(!q||(x.title||'').toLocaleLowerCase().includes(q)||(x.description||'').toLocaleLowerCase().includes(q)));
+  if(sort.value!=='new')shown.sort((a,b)=>(Number(a.price)-Number(b.price))*(sort.value==='low'?1:-1));
+  grid.replaceChildren(...shown.map(card));
+  count.textContent=loading?t.loading:t.count+shown.length.toLocaleString(lang==='ar'?'ar-SA':'en-US');
+  empty.hidden=loading||shown.length>0;
+  empty.textContent=loadFailed?t.failed:listings.length?t.noMatch:t.noItems;
 }
-search.addEventListener('input',render);select.addEventListener('change',render);cityFilter.addEventListener('change',render);
-const client=window.supabase?.createClient('https://hakjlkltjwvatzgasvos.supabase.co','sb_publishable_ZHSA7hEPPW7GCZUwZMDWKg_2fewANzb',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let hasSession=false;
-function updateAccountLink(){const link=document.getElementById('accountLink');if(!link)return;link.textContent=translations[currentLang][hasSession?'account':'signin'];link.href=hasSession?'dashboard.html':'auth.html';}
-applyLanguage(localStorage.getItem('oldora_language') === 'en' ? 'en' : 'ar');
-if(client){client.auth.getSession().then(({data,error})=>{hasSession=!error&&!!data?.session?.user;updateAccountLink()}).catch(()=>{});client.auth.onAuthStateChange((_event,session)=>{hasSession=!!session;updateAccountLink()});}
-(async()=>{if(!client){loadFailed=true;applyLanguage(localStorage.getItem('oldora_language') === 'en' ? 'en' : 'ar');return}
-try{
-const {data,error}=await client.from('products').select('id,title,description,price,category,image_path,age_verified,city').eq('status','approved').order('created_at',{ascending:false}).limit(100);
-if(error)throw error;listings=data||[];[...new Set(listings.map(x=>x.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')).forEach(c=>cityFilter.add(new Option(c,c)));
-}catch(e){loadFailed=true;console.error('Unable to load public listings',e)}
-applyLanguage(localStorage.getItem('oldora_language') === 'en' ? 'en' : 'ar')
+function applyLanguage(next){
+  lang=next==='en'?'en':'ar';try{localStorage.setItem('oldora_language',lang)}catch(e){}
+  const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+  $('logo').src=LOGOS[lang];search.placeholder=t.search;search.setAttribute('aria-label',t.search);filterButton.setAttribute('aria-label',t.filter);
+  $('languageToggle').textContent=t.toggle;$('languageToggle').setAttribute('aria-label',t.toggleLabel);
+  Array.from(select.options).forEach(o=>o.textContent=o.value?label(o.value):t.allCategories);
+  cityFilter.options[0].textContent=t.allCities;
+  [t.newest,t.low,t.high].forEach((s,i)=>sort.options[i].textContent=s);
+  updateAccount();render();
+}
+function openFilters(open){filters.hidden=!open;filterButton.setAttribute('aria-expanded',String(open))}
+filterButton.addEventListener('click',()=>openFilters(filters.hidden));
+$('tabCategories').addEventListener('click',()=>{openFilters(true);window.scrollTo({top:0,behavior:'smooth'});select.focus({preventScroll:true})});
+$('languageToggle').addEventListener('click',()=>applyLanguage(lang==='ar'?'en':'ar'));
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.group==='all'){group='';select.value='';openFilters(true)}
+  else{group=group===b.dataset.group?'':b.dataset.group;select.value=''}
+  render();
+}));
+search.addEventListener('input',render);select.addEventListener('change',()=>{group='';render()});cityFilter.addEventListener('change',render);sort.addEventListener('change',render);
+try{client=window.supabase?.createClient('https://hakjlkltjwvatzgasvos.supabase.co','sb_publishable_ZHSA7hEPPW7GCZUwZMDWKg_2fewANzb',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})||null}catch(e){console.error(e)}
+let saved='ar';try{saved=localStorage.getItem('oldora_language')||'ar'}catch(e){}
+applyLanguage(saved);
+if(client){client.auth.getSession().then(({data,error})=>{hasSession=!error&&!!data?.session?.user;updateAccount()}).catch(()=>{});client.auth.onAuthStateChange((_e,s)=>{hasSession=!!s;updateAccount()})}
+(async()=>{
+  try{
+    if(!client)throw new Error('Connection library unavailable');
+    const {data,error}=await client.from('products').select('id,title,description,price,category,image_path,age_verified,city,manufacture_year').eq('status','approved').order('created_at',{ascending:false}).limit(100);
+    if(error)throw error;listings=data||[];
+    [...new Set(listings.map(x=>x.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')).forEach(c=>cityFilter.add(new Option(c,c)));
+  }catch(e){loadFailed=true;console.error('Unable to load public listings',e)}
+  loading=false;render();
 })();
+// The notification button is created by oldora-notifications.js; keep it inside the header.
+document.addEventListener('DOMContentLoaded',()=>{const n=$('oldoraNotify');if(n)$('notifySlot').append(n)});
 </script>
-<script defer src="oldora-notifications.js?v=2"></script><script defer src="oldora-logo.js?v=20261122d"></script></body>
+<script defer src="oldora-notifications.js?v=2"></script>
+</body>
 </html>
