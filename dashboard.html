@@ -186,7 +186,6 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
         <option value="all">All listings</option>
         <option value="pending">Pending review</option>
         <option value="approved">Approved</option>
-        <option value="published">Published</option>
         <option value="rejected">Rejected</option>
       </select>
       <button type="button" class="button" id="checkAllPendingButton">Check All Pending Listings</button>
@@ -565,8 +564,8 @@ async function loadMyListings(userId) {
     shareButton.type = 'button';
     shareButton.textContent = '↗ Share';
     shareButton.addEventListener('click', async () => {
-      if (item.status !== 'published') {
-        feedback.textContent = 'Sharing will be available when this item is published.';
+      if (item.status !== 'approved') {
+        feedback.textContent = 'Sharing will be available when this item is approved.';
         return;
       }
       const url = new URL('product.html?id=' + encodeURIComponent(String(item.id)), location.href).href;
@@ -653,7 +652,7 @@ async function loadMyListings(userId) {
         const amount = Number(priceInput.value);
         const valid = priceInput.value.trim() !== '' && Number.isFinite(amount) && amount > 0 && amount <= 999999999999.99 && Math.abs(Math.round(amount * 100) - amount * 100) < 0.00001;
         calculation.textContent = sold
-          ? (valid ? label('عمولة OLDORA (١٪): ', 'OLDORA commission (1%): ') + (Math.round(amount) / 100).toFixed(2) + label(' ريال', ' SAR') : label('أدخل سعر البيع لحساب عمولة ١٪.', 'Enter the sale price to calculate the 1% commission.'))
+          ? (valid ? label('عمولة OLDORA (١٪): ', 'OLDORA commission (1%): ') + (Math.round(Math.round(amount * 100) / 100) / 100).toFixed(2) + label(' ريال', ' SAR') : label('أدخل سعر البيع لحساب عمولة ١٪.', 'Enter the sale price to calculate the 1% commission.'))
           : reason.value ? label('لا تُستحق عمولة إذا لم تُبع السلعة.', 'No commission is due if the item was not sold.') : '';
         confirm.disabled = !(reason.value && (!sold || valid));
       };
@@ -694,7 +693,7 @@ async function loadMyListings(userId) {
       viewLink.href = 'product.html?id=' + encodeURIComponent(String(item.id));
       viewLink.textContent = document.documentElement.lang === 'ar' ? 'عرض الإعلان' : 'View listing';
       viewLink.classList.add('oldora-listing-action');
-      listingButtons.appendChild(viewLink);
+      if (item.status === 'approved') listingButtons.appendChild(viewLink);
       if (['pending','approved'].includes(String(item.status || '').toLowerCase())) {
         const editButton = document.createElement('button');
         editButton.type = 'button';
@@ -1126,7 +1125,7 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
 
 </script>
 
-<script defer src="oldora-sounds.js?v=1"></script><script defer src="oldora-i18n.js?v=20261123arabicdefault8"></script><script defer src="oldora-notifications.js?v=2"></script><script>
+<script defer src="oldora-sounds.js?v=1"></script><script defer src="oldora-i18n.js?v=20261127"></script><script defer src="oldora-notifications.js?v=2"></script><script>
 /* All listing categories require an age of at least 20 years. */
 (function(){
  const year=document.getElementById('itemYear'),category=document.getElementById('itemCategory');
