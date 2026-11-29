@@ -74,7 +74,7 @@
     try {
       const {data,error} = await db.from('oldora_chat_attachments')
         .select('id,conversation_id,sender_id,storage_path,mime_type,created_at')
-        .eq('conversation_id',conversation).order('created_at',{ascending:true}).limit(100);
+        .eq('conversation_id',conversation).order('created_at',{ascending:false}).limit(100);
       if (error) throw error;
       if (conversation !== active) return;
       const existing = new Set(Array.from(document.querySelectorAll('.oldora-attachment-bubble')).map(node => node.dataset.attachmentId));
@@ -83,7 +83,7 @@
       const container = document.getElementById('messages');
       const bottomBefore = container.scrollHeight - container.scrollTop - container.clientHeight < 70;
       const topBefore = container.scrollTop;
-      for (const item of data || []) {
+      for (const item of (data || []).slice().reverse()) {
         if (existing.has(item.id)) continue;
         let cached = signedCache.get(item.storage_path);
         if (!cached || cached.expires < Date.now()) {
@@ -96,15 +96,17 @@
         const bubble = document.createElement('div');
         bubble.className = 'bubble oldora-attachment-bubble ' + (item.sender_id === user.id ? 'mine' : 'theirs');
         bubble.dataset.attachmentId = item.id;
+        bubble.dataset.created = item.created_at;
         const media = document.createElement(item.mime_type.startsWith('image/') ? 'img' : 'video');
         media.src = cached.url;
         media.style.cssText = 'display:block;max-width:100%;max-height:260px;border-radius:8px';
         if (media.tagName === 'VIDEO') { media.controls = true; media.preload = 'metadata'; }
-        else { media.alt = 'Chat image'; media.loading = 'lazy'; }
+        else media.alt = 'Chat image';
         const time = document.createElement('small');
         time.textContent = new Date(item.created_at).toLocaleString();
         bubble.append(media,time);
         container.append(bubble);
+        arrangeMessages();
       }
       if (bottomBefore) container.scrollTop = container.scrollHeight;
       else container.scrollTop = topBefore;
@@ -166,6 +168,7 @@
       }
       statusText('تم إرسال المرفق.','Attachment sent.');
       await renderAttachments();
+      scrollToNewest();
     } catch (e) {
       statusText('فشل رفع المرفق: '+(e?.message||'حاول مجدداً.'),'Attachment failed: '+(e?.message||'Please retry.'));
     } finally { attach.disabled = false; }
