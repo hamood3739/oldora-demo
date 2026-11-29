@@ -11,6 +11,7 @@ header.innerHTML='<a class="od-brand" href="./"><img alt="OLDORA"><span><strong 
 const toggle=document.getElementById('oldoraLanguageSwitch')||document.getElementById('languageSwitch');
 if(toggle)header.append(toggle);
 document.body.prepend(header);
+const banner=document.createElement('div');banner.className='od-banner';banner.setAttribute('aria-hidden','true');header.after(banner);
 const bell=document.getElementById('oldoraNotify');if(bell)header.querySelector('.od-bell').append(bell);
 const items=[['./','home','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['./#collection','categories','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['dashboard.html#addListingSection','add','M12 5v14M5 12h14'],['messages.html?inbox=1','messages','M4 5h16v11H9l-5 4z'],['dashboard.html#myListingsSection','account','M4 21c1-6 15-6 16 0M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z']];
 const nav=document.createElement('nav');nav.className='od-nav';const row=document.createElement('div');nav.append(row);
@@ -18,7 +19,7 @@ items.forEach(([href,key,d])=>{const a=document.createElement('a');a.href=href;a
 document.body.append(nav);
 function current(key){row.querySelectorAll('a').forEach(a=>a.dataset.key===key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 if(page==='auth.html')document.body.classList.add('od-auth');
-if(page==='messages.html')current('messages');
+if(page==='messages.html'){current('messages');document.body.classList.add('od-messages')}
 if(page==='settings.html'||page==='auth.html')current('account');
 
 if(page==='dashboard.html'){
