@@ -307,6 +307,7 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
         <label for="itemRepairsDetail">Repair details (if applicable)</label>
         <textarea id="itemRepairsDetail" rows="2" placeholder="Describe restoration, replacements, or repairs"></textarea>
         <div style="border:1px solid var(--gold);border-radius:10px;padding:14px;margin:16px 0"><strong>OLDORA — Commission Agreement</strong><p class="muted">A 1% commission on the final sale price is payable only after a successful sale.</p><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="commissionAgreement" required style="width:auto;margin-top:4px"><span>I understand and agree to pay OLDORA 1% of the final sale price after a successful sale.</span></label></div>
+        <div style="border:1px solid var(--gold);border-radius:10px;padding:14px;margin:16px 0"><strong>Seller Declaration</strong><label style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="sellerDeclaration" required style="width:auto;margin-top:4px"><span>I declare that the information and photos in this listing are accurate and belong to me, that the item’s age is as I state, and that I am responsible for them. I understand that OLDORA does not verify them and may remove the listing.</span></label></div>
         <button type="submit" id="listingSubmit" class="button">Submit for Review</button>
         <p class="muted" id="listingMessage" role="status" aria-live="polite"></p>
       </form>
@@ -1005,6 +1006,10 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
   event.preventDefault();
   if (!document.getElementById('commissionAgreement').checked) {
     document.getElementById('listingMessage').textContent = 'Please agree to the 1% commission before submitting.';
+    return;
+  }
+  if (!document.getElementById('sellerDeclaration').checked) {
+    document.getElementById('listingMessage').textContent = 'Please confirm the seller declaration before submitting.';
     return;
   }
   const button = document.getElementById('listingSubmit');
