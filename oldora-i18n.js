@@ -16,6 +16,15 @@ function syncCategoryOptions(){
 const originals=new WeakMap();
 const excluded='script,style,noscript,textarea,code,pre,#description,#title,#messages .bubble,#myListings .seller-listing__title';
 let lang=localStorage.getItem('oldora_language')==='en'?'en':'ar';
+Object.assign(dictionary,{"This item is not available for messaging":"المراسلة غير متاحة لهذا الإعلان.","Enter the sale price to calculate the 1% commission.":"أدخل سعر البيع لحساب عمولة ١٪.","Write your message...":"اكتب رسالتك...","Your message":"رسالتك","Select a chat...":"اختر محادثة...","Attach photo or video":"إرفاق صورة أو فيديو","Chat image":"صورة في المحادثة","Product preview unavailable":"تعذرت معاينة المنتج","Invalid item link.":"رابط القطعة غير صحيح.","Unable to connect to the marketplace.":"تعذر الاتصال بالسوق.","This item is not currently available to the public.":"هذه القطعة غير متاحة للعرض حالياً.","Product photo":"صورة المنتج","This browser cannot save your preference.":"لا يستطيع هذا المتصفح حفظ اختيارك.","This browser could not save your preference.":"تعذر على هذا المتصفح حفظ اختيارك.","Item link copied.":"تم نسخ رابط القطعة.","Unable to share this item right now.":"تعذرت مشاركة القطعة الآن.","Unable to share this item.":"تعذرت مشاركة القطعة.","Vintage Item":"قطعة قديمة","Unable to load this item.":"تعذر تحميل القطعة.","Saved on this device only. Account-wide like sync is not available yet.":"حُفظ على هذا الجهاز فقط، ولا تتوفر مزامنة الإعجاب مع الحساب حالياً.","Saved on this device only. Account-wide save sync is not available yet.":"حُفظ على هذا الجهاز فقط، ولا تتوفر مزامنة المحفوظات مع الحساب حالياً.","Saved on this device only; account sync is not yet available.":"حُفظ على هذا الجهاز فقط، ولا تتوفر المزامنة مع الحساب حالياً.","✓ Automated checks passed":"✓ اجتاز الفحص الآلي","Verified Age":"العمر موثّق","Age Not Fully Verified":"العمر غير موثّق بالكامل","OLDORA records this item as age verified. This does not guarantee authenticity or condition.":"تسجل أولدورا أن عمر هذه القطعة موثّق، ولا يعني ذلك ضمان أصالتها أو حالتها.","Automated listing checks passed; the item’s age and authenticity are not independently verified.":"اجتاز الإعلان الفحص الآلي للبيانات ووجود الصور، ولم يُتحقق من عمر القطعة أو أصالتها بشكل مستقل.","📍 Item city":"📍 مدينة السلعة","Add Listing":"إضافة إعلان","Sales and commission history":"سجل المبيعات والعمولات","Unable to load listings. Please refresh this page.":"تعذر تحميل الإعلانات. حدّث الصفحة.","Unable to load commission history. Your account is still signed in.":"تعذر تحميل سجل العمولات، وما زلت مسجلاً الدخول.","Unable to check your session. Please refresh or try again.":"تعذر التحقق من تسجيل دخولك. حدّث الصفحة أو حاول مجدداً.","Checking pending listings...":"جارٍ فحص الإعلانات المعلقة...","Sign in first.":"سجّل الدخول أولاً.","No pending listings to check.":"لا توجد إعلانات معلقة لفحصها.","No checks returned; not verified.":"لم تصل نتيجة الفحص، ولم يتم التحقق.","All readiness checks passed (not age authenticated or published).":"اجتازت فحص الجاهزية (دون توثيق العمر أو النشر).","Please try again.":"حاول مرة أخرى.","Please try later.":"حاول لاحقاً.","View listing":"عرض الإعلان","Edit listing":"تعديل الإعلان","Checking saved listing...":"جارٍ فحص الإعلان المحفوظ...","Needs attention":"يحتاج إلى مراجعة","Basic data checks passed. This does not verify authenticity or publish the listing.":"اجتاز فحص البيانات الأساسي، ولا يثبت ذلك الأصالة ولا ينشر الإعلان.","Some checks need attention. Your listing remains pending.":"بعض البيانات تحتاج إلى مراجعة، ويبقى إعلانك معلقاً.","Loading photo...":"جارٍ تحميل الصورة...","Remove photo":"حذف الصورة","Preview unavailable":"المعاينة غير متاحة","Existing listing photo":"صورة حالية للإعلان","Please enter a title, description and valid price.":"أدخل العنوان والوصف وسعراً صحيحاً.","New photos must be JPG, PNG or WebP, up to 10 MB each.":"الصور الجديدة بصيغة JPG أو PNG أو WebP، وبحد ١٠ ميجابايت للصورة.","Saving changes...":"جارٍ حفظ التعديلات...","Please sign in again.":"سجّل الدخول من جديد.","Please log in again.":"سجّل الدخول من جديد.","Listing is no longer editable.":"لم يعد تعديل الإعلان ممكناً.","Photos changed in another session. Reopen the listing and try again.":"تغيرت الصور من مكان آخر. أعد فتح الإعلان وحاول مجدداً.","Listing could not be updated. It may no longer be pending.":"تعذر تحديث الإعلان، فقد لا يكون معلقاً الآن.","Changes saved. Listing is pending automated review.":"حُفظت التعديلات، والإعلان بانتظار الفحص الآلي.","Add an item title.":"أضف عنوان القطعة.","Add a description.":"أضف وصفاً.","Enter a valid price.":"أدخل سعراً صحيحاً.","Item age and manufacture year do not agree.":"عمر القطعة لا يوافق سنة الصنع.","Enter country of origin.":"أدخل بلد المنشأ.","Enter materials.":"أدخل المواد المصنوعة منها.","Select a category.":"اختر الفئة.","Select condition.":"اختر حالة القطعة.","Disclose restoration and repairs.":"اذكر الترميم والإصلاحات.","Select at least one photo.":"اختر صورة واحدة على الأقل.","Choose no more than 10 photos.":"لا تتجاوز ١٠ صور.","Photos must be JPG, PNG or WebP, up to 10 MB each.":"الصور بصيغة JPG أو PNG أو WebP، وبحد ١٠ ميجابايت للصورة.","Form checks passed. You can submit for verification. This does not confirm age, ownership or authenticity.":"النموذج مكتمل ويمكنك إرساله للفحص، ولا يؤكد ذلك العمر أو الملكية أو الأصالة.","Please agree to the 1% commission before submitting.":"وافق على عمولة ١٪ قبل الإرسال.","Please enter the city where the item is located.":"أدخل مدينة السلعة.","Please describe all known repairs, replacements and restoration.":"صف كل الإصلاحات والاستبدالات والترميم المعروفة.","Choose between 1 and 10 photos.":"اختر من صورة إلى ١٠ صور.","Please use JPG, PNG or WebP photos. Convert iPhone HEIC photos to JPEG before uploading.":"استخدم صور JPG أو PNG أو WebP، وحوّل صور الآيفون HEIC إلى JPEG قبل الرفع.","Each photo must be 10 MB or smaller.":"يجب ألا تتجاوز الصورة ١٠ ميجابايت.","Video uploads are not enabled yet. Please remove the video and submit photos only.":"رفع الفيديو غير متاح حالياً. احذف الفيديو وأرسل الصور فقط.","Submitting for review...":"جارٍ إرسال الإعلان...","Choose a main photo.":"اختر الصورة الرئيسية.","Saving your listing...":"جارٍ حفظ إعلانك...","Item submitted. It will remain pending until automated checks are complete.":"أُرسل الإعلان، ويبقى معلقاً حتى يكتمل الفحص الآلي.","Manufacture year for items aged 20+":"سنة الصنع لقطعة عمرها ٢٠ سنة فأكثر","Upload photographs of the actual item named in this listing. Landscape, stock, unrelated, or misleading images cannot be approved. The readiness check only validates technical details, not photo authenticity.":"ارفع صوراً حقيقية للقطعة المذكورة في الإعلان. لا تُقبل صور المناظر أو الصور الجاهزة أو المضللة أو التي لا تخص القطعة. فحص الجاهزية يتأكد من الشروط الفنية فقط، لا من صحة الصور.","Sound unavailable":"الصوت غير متاح"});
+const prefixes=[["Signed in as:","تم تسجيل الدخول باسم:"],["Check unavailable:","تعذر الفحص:"],["Unable to check pending listings:","تعذر فحص الإعلانات المعلقة:"],["Unable to load commission history:","تعذر تحميل سجل العمولات:"],["Unable to load listings:","تعذر تحميل الإعلانات:"],["Your active listings (","إعلاناتك النشطة ("],["Unable to end listing:","تعذر إنهاء الإعلان:"],["Unable to check listing:","تعذر فحص الإعلان:"],["Main photo for ","الصورة الرئيسية: "],["Unable to save:","تعذر الحفظ:"],["Sign out failed:","تعذر تسجيل الخروج:"],["Please check:","يرجى مراجعة التالي:"],["Unable to submit:","تعذر الإرسال:"],["View photo ","عرض الصورة "],["Product photo ","صورة المنتج "],["Copy this item link:","انسخ رابط القطعة:"]];
+// Messages built at run time: translate the fixed start and any known sentences after it.
+function translatePrefixed(text){
+ const upload=text.match(/^Uploading photo (\d+) of (\d+)\.\.\.$/);if(upload)return 'جارٍ رفع الصورة '+upload[1]+' من '+upload[2]+'...';
+ for(const [en,ar] of prefixes){if(!text.startsWith(en))continue;const rest=text.slice(en.length).trim();
+  const known=(rest.match(/[^.]+(?:\.(?!\s|$)[^.]*)*\.?/g)||[]).map(part=>dictionary[part.trim()]||part.trim()).join(' ');
+  return ar+(en.endsWith('(')?'':' ')+known;}
+}
 function translate(input){
  const trimmed=input.trim();if(!trimmed)return input;
  let value=dictionary[trimmed];
@@ -44,6 +53,7 @@ function translate(input){
   ];
   for(const [re,fn] of rules){const m=trimmed.match(re);if(m){value=fn(m);break}}
  }
+ if(value===undefined)value=translatePrefixed(trimmed);
  if(value===undefined && trimmed.includes('SAR')){const replaced=trimmed.replace(/\bSAR\b/g,'ريال سعودي');if(replaced!==trimmed && !/[A-Za-z]{3,}/.test(replaced))value=replaced;}
  return value===undefined?input:input.replace(trimmed,value);
 }
@@ -57,20 +67,15 @@ function translateNode(node){
   originals.set(node,{original,last:next});
   if(current!==next)node.nodeValue=next;
  }else if(node.nodeType===1){
-  if(node.matches('script,style,noscript,textarea,code,pre'))return;
-  if(node.hasAttribute('placeholder')){
-   const current=node.getAttribute('placeholder'),old=node.dataset.oldoraPlaceholder||current;
-   if(!node.dataset.oldoraPlaceholder)node.dataset.oldoraPlaceholder=old;
+  if(node.matches('script,style,noscript,code,pre'))return;
+  for(const [name,key] of [['placeholder','oldoraPlaceholder'],['title','oldoraTitle'],['aria-label','oldoraAria']]){
+   if(!node.hasAttribute(name))continue;
+   const current=node.getAttribute(name);let old=node.dataset[key];
+   if(old===undefined||(current!==old&&current!==translate(old))){old=current;node.dataset[key]=old;}
    const next=lang==='ar'?translate(old):old;
-   if(current!==next)node.setAttribute('placeholder',next);
+   if(current!==next)node.setAttribute(name,next);
   }
-  if(node.hasAttribute('title')){const current=node.getAttribute('title'),old=node.dataset.oldoraTitle||current;if(!node.dataset.oldoraTitle)node.dataset.oldoraTitle=old;const next=lang==='ar'?translate(old):old;if(current!==next)node.setAttribute('title',next);}
-  if(node.hasAttribute('aria-label')){
-   const current=node.getAttribute('aria-label'),old=node.dataset.oldoraAria||current;
-   if(!node.dataset.oldoraAria)node.dataset.oldoraAria=old;
-   const next=lang==='ar'?translate(old):old;
-   if(current!==next)node.setAttribute('aria-label',next);
-  }
+  if(node.matches('textarea'))return;
   for(const child of Array.from(node.childNodes))translateNode(child);
  }
 }
@@ -98,7 +103,7 @@ function setup(){
  apply(lang);
  let queued=false;
  const observer=new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;translateNode(document.body);syncCategoryOptions()})});
- observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();

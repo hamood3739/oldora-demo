@@ -1108,7 +1108,7 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
         supabaseClient.storage.from('product-media').remove([path])));
       throw error;
     }
-    message.textContent = 'Item submitted. It will remain pending until reviewed and age verified.';
+    message.textContent = 'Item submitted. It will remain pending until automated checks are complete.';
     window.OLDORASound?.play('listings');
     event.target.reset();
     mainPhotoSelect.replaceChildren(new Option('Choose photos first', ''));

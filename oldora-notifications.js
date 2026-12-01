@@ -4,6 +4,7 @@ const css=document.createElement('style');css.textContent='#oldoraNotify{positio
 const root=document.createElement('div');root.id='oldoraNotify';root.hidden=true;root.innerHTML='<button id="oldoraNotifyButton" type="button" aria-label="Notifications">🔔 <span id="oldoraNotifyCount" hidden>0</span></button><div id="oldoraNotifyPanel" hidden><div id="oldoraNotifyText">الرسائل · Messages</div><a id="oldoraNotifyLink" href="messages.html?inbox=1">افتح الرسائل · Open messages</a></div>';document.body.append(root);
 const countEl=document.getElementById('oldoraNotifyCount'),panel=document.getElementById('oldoraNotifyPanel'),label=document.getElementById('oldoraNotifyText'),link=document.getElementById('oldoraNotifyLink');
 const db=window.supabase?.createClient('https://hakjlkltjwvatzgasvos.supabase.co','sb_publishable_ZHSA7hEPPW7GCZUwZMDWKg_2fewANzb');if(!db)return;
+let fresh=0;const paint=()=>{const ar=document.documentElement.lang!=='en';label.textContent=fresh?('🔔 '+(ar?'رسائل جديدة: ':'New messages: ')+fresh):(ar?'الرسائل':'Messages');link.textContent=ar?'افتح الرسائل':'Open messages';root.dir=ar?'rtl':'ltr';root.querySelector('button').setAttribute('aria-label',ar?'الإشعارات':'Notifications')};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 let uid='',busy=false,initialized=false,latest='',lastNotified='';
 const store=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 root.querySelector('button').onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden&&uid&&latest){save('oldora-notify-seen:'+uid,latest);countEl.hidden=true}};
@@ -19,7 +20,7 @@ if(!initialized){initialized=true;lastNotified=latest;if(!seen&&latest){save('ol
 const unread=seen?incoming.findIndex(m=>String(m.id)===seen):-1;
 const count=seen?(unread<0?incoming.length:unread):0;
 countEl.hidden=count===0;countEl.textContent=count>99?'99+':String(count);
-label.textContent=count?('🔔 '+count+' رسائل جديدة · New messages'):('الرسائل · Messages');
+fresh=count;paint();
 if(count){const conversation=convs.find(c=>c.id===incoming[0].conversation_id);link.href='messages.html?inbox=1&listing='+encodeURIComponent(conversation?.product_id||'');}else{link.href='messages.html?inbox=1'}
 if(initialized&&latest&&lastNotified&&latest!==lastNotified){lastNotified=latest;/* Visual notification; audio handled only by active chat to avoid duplicate tones. */}
 }catch(e){console.warn('OLDORA notifications unavailable',e)}finally{busy=false}}

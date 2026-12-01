@@ -103,7 +103,7 @@
         if (media.tagName === 'VIDEO') { media.controls = true; media.preload = 'metadata'; }
         else media.alt = 'Chat image';
         const time = document.createElement('small');
-        time.textContent = new Date(item.created_at).toLocaleString();
+        time.textContent = new Date(item.created_at).toLocaleString(document.documentElement.lang==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'});
         bubble.append(media,time);
         container.append(bubble);
         arrangeMessages();
