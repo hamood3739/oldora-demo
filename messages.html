@@ -44,7 +44,7 @@ const rows=(data||[]).slice().reverse(),newest=rows.at(-1),wasLoaded=msgs.datase
 const incoming=rows.filter(m=>m.sender_id!==user.id);
 const newestIncoming=incoming.at(-1);
 const previousIncoming=msgs.dataset.lastIncomingId||'';
-if(wasLoaded&&newestIncoming&&previousIncoming&&String(newestIncoming.id)!==previousIncoming&&lastIncomingSoundId!==String(newestIncoming.id)&&document.visibilityState==='visible'){
+if(wasLoaded&&newestIncoming&&String(newestIncoming.id)!==previousIncoming&&lastIncomingSoundId!==String(newestIncoming.id)&&document.visibilityState==='visible'){
  lastIncomingSoundId=String(newestIncoming.id);window.OLDORASound?.play('messages');
 }
 msgs.dataset.lastIncomingId=newestIncoming?String(newestIncoming.id):'';

@@ -26,6 +26,9 @@ function init(){const mount=document.getElementById('oldoraSoundMount');if(!moun
  section.querySelector('#oldoraSoundTest').addEventListener('click',()=>{const before=settings();if(!before.messages){save({...before,messages:true});play('messages');save(before)}else play('messages')});
  render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
+// Phones keep sound locked until the first touch; unlock it so later chimes are heard.
+function unlock(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}}
+for(const type of ['pointerdown','touchstart','keydown'])window.addEventListener(type,unlock,{once:true,passive:true});
 window.OLDORASound={play,settings};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
