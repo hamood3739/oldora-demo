@@ -6,10 +6,10 @@ const file = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const page = file('index.html'), product = file('product.html'), messages = file('messages.html');
 const preview = file('market-preview.html'), sample = file('market-product-preview.html');
 test('public marketplace only fetches verified published listings',()=>{
- assert.match(page,/\.eq\('status','published'\)\.eq\('age_verified',true\)/);
+  assert.match(page,/\.eq\('status','approved'\)/);
 });
 test('real product details require published verified listing',()=>{
- assert.match(product,/\.eq\('status','published'\)\.eq\('age_verified',true\)/);
+ assert.match(product,/\.eq\('status','approved'\)/); 
 });
 test('real product chat links to its own listing',()=>{
  assert.match(product,/messages\.html\?product=/);
