@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
-  <title>OLDORA | Seller Dashboard</title>
+  <title>OLDERA | Seller Dashboard</title>
   <style>
     :root {
       --gold: #c4a46a;
@@ -113,12 +113,12 @@ visibility: hidden;
       font-size: 13px;
     }
   
-/* Approved OLDORA artwork across all pages */
+/* Approved OLDERA artwork across all pages */
 html{min-height:100%;background:#080808}
 body{min-height:100vh;background-color:#080808!important;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.77) 65%,#080808),url('assets/oldora-vintage-background.webp')!important;background-position:center top!important;background-repeat:no-repeat!important;background-size:100% auto!important;background-attachment:scroll!important}
 @media(max-width:650px){body{background-size:auto,auto 580px!important;background-position:center top,center 110px!important}}
 #oldoraLanguageSwitch{background:#17140f;color:#c4a46a;border:1px solid #c4a46a;border-radius:7px;padding:8px 11px;cursor:pointer;font:14px Arial,sans-serif}.oldora-wordmark{color:#c4a46a}
-/* OLDORA full-viewport artwork: stays visible while every page scrolls. */
+/* OLDERA full-viewport artwork: stays visible while every page scrolls. */
 html{background:#080808!important}
 body{position:relative;isolation:isolate;min-height:100vh;background:#080808!important;background-image:none!important}
 body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.64)),url("assets/oldora-vintage-background.webp");background-position:center center;background-repeat:no-repeat;background-size:cover}
@@ -160,11 +160,11 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
 <body>
   <header>
     <div class="hourglass">⌛</div>
-    <h1 class="oldora-wordmark">OLDORA</h1><button id="oldoraLanguageSwitch" type="button" aria-label="Switch language">العربية</button>
+    <h1 class="oldora-wordmark">OLDERA</h1><button id="oldoraLanguageSwitch" type="button" aria-label="Switch language">العربية</button>
   </header>
 
   <div class="oldora-profile-bar">
-    <div class="oldora-profile-id"><span id="oldoraProfileAvatar" class="oldora-profile-avatar" aria-hidden="true">👤</span><div><span id="oldoraProfileGreeting">مرحباً بك</span><strong id="oldoraProfileName">OLDORA</strong></div></div>
+    <div class="oldora-profile-id"><span id="oldoraProfileAvatar" class="oldora-profile-avatar" aria-hidden="true">👤</span><div><span id="oldoraProfileGreeting">مرحباً بك</span><strong id="oldoraProfileName">OLDERA</strong></div></div>
     <button type="button" id="oldoraSellerMenuButton" class="oldora-menu-button" aria-expanded="false" aria-controls="oldoraSellerMenu" aria-label="قائمة الحساب">☰</button>
   </div>
   <nav id="oldoraSellerMenu" class="oldora-seller-menu" hidden aria-label="قائمة حساب البائع">
@@ -201,7 +201,7 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
     <details class="card" id="oldoraSalesArchive"><summary data-ar="سجل المبيعات والعمولات" data-en="Sales and commission history">سجل المبيعات والعمولات</summary>
     <div aria-labelledby="commissionHistoryHeading">
       <h3 id="commissionHistoryHeading">My Sales & Commissions</h3>
-      <p class="muted">Your completed sales and OLDORA's 1% commission. A due commission is not a payment confirmation.</p>
+      <p class="muted">Your completed sales and OLDERA's 1% commission. A due commission is not a payment confirmation.</p>
       <p id="commissionHistoryStatus" role="status">Loading commission history...</p>
       <div id="commissionHistory" style="display:grid;gap:12px"></div>
       <p id="commissionHistoryTotal" style="color:var(--gold);font-weight:bold"></p>
@@ -233,7 +233,7 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
 
     <section id="addListingSection" class="card">
       <h3>Add a Vintage Item</h3>
-      <p>All OLDORA items must be at least 20 years old. Listings undergo automated checks.</p>
+      <p>All OLDERA items must be at least 20 years old. Listings undergo automated checks.</p>
       <form id="listingForm">
         <h4 style="color:var(--gold)">Listing Readiness Check</h4>
         <p class="muted">Checks your form before submission. This is not proof of authenticity or age verification.</p>
@@ -306,8 +306,8 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
         </select>
         <label for="itemRepairsDetail">Repair details (if applicable)</label>
         <textarea id="itemRepairsDetail" rows="2" placeholder="Describe restoration, replacements, or repairs"></textarea>
-        <div style="border:1px solid var(--gold);border-radius:10px;padding:14px;margin:16px 0"><strong>OLDORA — Commission Agreement</strong><p class="muted">A 1% commission on the final sale price is payable only after a successful sale.</p><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="commissionAgreement" required style="width:auto;margin-top:4px"><span>I understand and agree to pay OLDORA 1% of the final sale price after a successful sale.</span></label></div>
-        <div style="border:1px solid var(--gold);border-radius:10px;padding:14px;margin:16px 0"><strong>Seller Declaration</strong><label style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="sellerDeclaration" required style="width:auto;margin-top:4px"><span>I declare that the information and photos in this listing are accurate and belong to me, that the item’s age is as I state, and that I am responsible for them. I understand that OLDORA does not verify them and may remove the listing.</span></label></div>
+        <div style="border:1px solid var(--gold);border-radius:10px;padding:14px;margin:16px 0"><strong>OLDERA — Commission Agreement</strong><p class="muted">A 1% commission on the final sale price is payable only after a successful sale.</p><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="commissionAgreement" required style="width:auto;margin-top:4px"><span>I understand and agree to pay OLDERA 1% of the final sale price after a successful sale.</span></label></div>
+        <div style="border:1px solid var(--gold);border-radius:10px;padding:14px;margin:16px 0"><strong>Seller Declaration</strong><label style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="sellerDeclaration" required style="width:auto;margin-top:4px"><span>I declare that the information and photos in this listing are accurate and belong to me, that the item’s age is as I state, and that I am responsible for them. I understand that OLDERA does not verify them and may remove the listing.</span></label></div>
         <button type="submit" id="listingSubmit" class="button">Submit for Review</button>
         <p class="muted" id="listingMessage" role="status" aria-live="polite"></p>
       </form>
@@ -321,12 +321,12 @@ main>.muted{background:rgba(0,0,0,.72);border-radius:8px;padding:9px 12px}
     </section>
 
     <a href="index.html" class="button">
-      Back to OLDORA
+      Back to OLDERA
     </a>
   </main>
 
   <footer>
-    OLDORA &copy; 2026
+    OLDERA &copy; 2026
   </footer>
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -354,8 +354,8 @@ async function checkLogin() {
       return;
     }
     const user = sessionData.session.user;
-    account.textContent = 'Signed in as: ' + (user.email || 'OLDORA seller');
-    const displayName = String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'OLDORA').slice(0,50);
+    account.textContent = 'Signed in as: ' + (user.email || 'OLDERA seller');
+    const displayName = String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'OLDERA').slice(0,50);
     document.getElementById('oldoraProfileName').textContent = displayName;
     document.getElementById('oldoraProfileAvatar').textContent = displayName.trim().charAt(0).toUpperCase() || '👤';
     const results = await Promise.allSettled([
@@ -372,7 +372,7 @@ async function checkLogin() {
     }
   } catch (error) {
     account.textContent = 'Unable to check your session. Please refresh or try again.';
-    console.error('OLDORA session check failed', error);
+    console.error('OLDERA session check failed', error);
   }
 }
 
@@ -612,8 +612,8 @@ async function loadMyListings(userId) {
       reason.required = true;
       const options = [
         ['', 'اختر السبب', 'Choose a reason', null],
-        ['sold_oldora', 'تم بيع السلعة عبر OLDORA', 'Sold through OLDORA', true],
-        ['sold_elsewhere', 'تم بيع السلعة خارج OLDORA', 'Sold elsewhere', true],
+        ['sold_oldora', 'تم بيع السلعة عبر OLDERA', 'Sold through OLDERA', true],
+        ['sold_elsewhere', 'تم بيع السلعة خارج OLDERA', 'Sold elsewhere', true],
         ['changed_mind', 'لم أعد أرغب في بيع السلعة', 'No longer wish to sell', false],
         ['edit_replace', 'أريد تعديل الإعلان أو استبداله', 'Want to edit or replace listing', false],
         ['unavailable', 'السلعة لم تعد متوفرة', 'Item is no longer available', false],
@@ -653,7 +653,7 @@ async function loadMyListings(userId) {
         const amount = Number(priceInput.value);
         const valid = priceInput.value.trim() !== '' && Number.isFinite(amount) && amount > 0 && amount <= 999999999999.99 && Math.abs(Math.round(amount * 100) - amount * 100) < 0.00001;
         calculation.textContent = sold
-          ? (valid ? label('عمولة OLDORA (١٪): ', 'OLDORA commission (1%): ') + (Math.round(Math.round(amount * 100) / 100) / 100).toFixed(2) + label(' ريال', ' SAR') : label('أدخل سعر البيع لحساب عمولة ١٪.', 'Enter the sale price to calculate the 1% commission.'))
+          ? (valid ? label('عمولة OLDERA (١٪): ', 'OLDERA commission (1%): ') + (Math.round(Math.round(amount * 100) / 100) / 100).toFixed(2) + label(' ريال', ' SAR') : label('أدخل سعر البيع لحساب عمولة ١٪.', 'Enter the sale price to calculate the 1% commission.'))
           : reason.value ? label('لا تُستحق عمولة إذا لم تُبع السلعة.', 'No commission is due if the item was not sold.') : '';
         confirm.disabled = !(reason.value && (!sold || valid));
       };

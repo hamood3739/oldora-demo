@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OLDORA | Your Account</title>
+  <title>OLDERA | Your Account</title>
   <style>
     :root { --gold: #c4a46a; --black: #101010; }
     * { box-sizing: border-box; }
@@ -27,12 +27,12 @@
     .language-switch { width:auto; padding:9px 17px; margin:5px auto 0; background:transparent; border:1px solid var(--gold); color:var(--gold); }
     #email, #password { direction:ltr; text-align:left; }
   
-/* Approved OLDORA artwork across all pages */
+/* Approved OLDERA artwork across all pages */
 html{min-height:100%;background:#080808}
 body{min-height:100vh;background-color:#080808!important;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.77) 65%,#080808),url('assets/oldora-vintage-background.webp')!important;background-position:center top!important;background-repeat:no-repeat!important;background-size:100% auto!important;background-attachment:scroll!important}
 @media(max-width:650px){body{background-size:auto,auto 580px!important;background-position:center top,center 110px!important}}
 
-/* OLDORA full-viewport artwork: stays visible while every page scrolls. */
+/* OLDERA full-viewport artwork: stays visible while every page scrolls. */
 html{background:#080808!important}
 body{position:relative;isolation:isolate;min-height:100vh;background:#080808!important;background-image:none!important}
 body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.64)),url("assets/oldora-vintage-background.webp");background-position:center center;background-repeat:no-repeat;background-size:cover}
@@ -55,7 +55,7 @@ body>h1.oldora-logo-heading{display:none!important}
 <link rel="stylesheet" href="oldora-theme.css?v=1"></head>
 <body>
   <div class="logo">⌛</div>
-  <h1>OLDORA</h1>
+  <h1>OLDERA</h1>
   <button id="languageSwitch" class="language-switch" type="button">العربية</button>
   <section class="panel">
     <h2 id="heading">Create Account</h2>
@@ -70,7 +70,7 @@ body>h1.oldora-logo-heading{display:none!important}
     <p class="switch" id="switchMode" role="button" tabindex="0">Already have an account? Log In</p>
     <p class="note" id="message" role="status" aria-live="polite"></p>
   </section>
-  <p><a href="index.html" data-i18n="back">Back to OLDORA</a></p>
+  <p><a href="index.html" data-i18n="back">Back to OLDERA</a></p>
   <script>
     const supabaseUrl = 'https://hakjlkltjwvatzgasvos.supabase.co';
     const supabaseKey = 'sb_publishable_ZHSA7hEPPW7GCZUwZMDWKg_2fewANzb';
@@ -82,8 +82,8 @@ body>h1.oldora-logo-heading{display:none!important}
     const message = document.getElementById('message');
     const passwordInput = document.getElementById('password');
     const authText = {
-      en: {email:'Email Address',password:'Password',passwordHint:'Use at least 12 characters, including uppercase and lowercase letters and a number.',back:'Back to OLDORA',create:'Create Account',welcome:'Welcome Back',signup:'Sign Up',login:'Log In',have:'Already have an account? Log In',newAccount:'New to OLDORA? Create Account',wait:'Please wait...',created:'Account created. Please check your email if confirmation is required.',connection:'Connection error. Please try again.',library:'Supabase library did not load.'},
-      ar: {email:'البريد الإلكتروني',password:'كلمة المرور',passwordHint:'استخدم ١٢ حرفًا على الأقل، تتضمن أحرفًا إنجليزية كبيرة وصغيرة ورقمًا.',back:'العودة إلى OLDORA',create:'إنشاء حساب',welcome:'مرحبًا بعودتك',signup:'إنشاء الحساب',login:'تسجيل الدخول',have:'لديك حساب بالفعل؟ سجّل الدخول',newAccount:'ليس لديك حساب؟ أنشئ حسابًا',wait:'يرجى الانتظار...',created:'تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا كان تأكيد الحساب مطلوبًا.',connection:'خطأ في الاتصال. حاول مرة أخرى.',library:'تعذر تحميل خدمة تسجيل الدخول.'}
+      en: {email:'Email Address',password:'Password',passwordHint:'Use at least 12 characters, including uppercase and lowercase letters and a number.',back:'Back to OLDERA',create:'Create Account',welcome:'Welcome Back',signup:'Sign Up',login:'Log In',have:'Already have an account? Log In',newAccount:'New to OLDERA? Create Account',wait:'Please wait...',created:'Account created. Please check your email if confirmation is required.',connection:'Connection error. Please try again.',library:'Supabase library did not load.'},
+      ar: {email:'البريد الإلكتروني',password:'كلمة المرور',passwordHint:'استخدم ١٢ حرفًا على الأقل، تتضمن أحرفًا إنجليزية كبيرة وصغيرة ورقمًا.',back:'العودة إلى OLDERA',create:'إنشاء حساب',welcome:'مرحبًا بعودتك',signup:'إنشاء الحساب',login:'تسجيل الدخول',have:'لديك حساب بالفعل؟ سجّل الدخول',newAccount:'ليس لديك حساب؟ أنشئ حسابًا',wait:'يرجى الانتظار...',created:'تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا كان تأكيد الحساب مطلوبًا.',connection:'خطأ في الاتصال. حاول مرة أخرى.',library:'تعذر تحميل خدمة تسجيل الدخول.'}
     };
     let authLanguage = localStorage.getItem('oldora_language') === 'en' ? 'en' : 'ar';
     function authLabel(key) { return authText[authLanguage][key]; }
@@ -131,7 +131,7 @@ body>h1.oldora-logo-heading{display:none!important}
     if (!storageAvailable) {
       message.textContent = authLanguage === 'ar'
         ? 'Safari يمنع تخزين جلسة الدخول. افتح الموقع في تبويب Safari عادي (ليس خاصًا)، وتأكد من السماح ببيانات المواقع.'
-        : 'Safari cannot save this login session. Open OLDORA in a regular Safari tab (not Private Browsing) and allow website data.';
+        : 'Safari cannot save this login session. Open OLDERA in a regular Safari tab (not Private Browsing) and allow website data.';
     }
     function toggleMode() {
       signUpMode = !signUpMode;
@@ -170,7 +170,7 @@ body>h1.oldora-logo-heading{display:none!important}
           const { data: persisted, error: sessionCheckError } = await supabaseClient.auth.getSession();
           if (sessionCheckError || !persisted?.session?.user || !storageAvailable) {
             message.textContent = authLanguage === 'ar'
-              ? 'تم قبول بيانات الحساب، لكن Safari لم يتمكن من الاحتفاظ بجلسة الدخول. افتح OLDORA في تبويب عادي وتحقق من إعدادات بيانات المواقع.'
+              ? 'تم قبول بيانات الحساب، لكن Safari لم يتمكن من الاحتفاظ بجلسة الدخول. افتح OLDERA في تبويب عادي وتحقق من إعدادات بيانات المواقع.'
               : 'Credentials accepted, but Safari could not retain the login session. Use a regular Safari tab and check website-data settings.';
           } else {
             window.location.replace(safeNext);
